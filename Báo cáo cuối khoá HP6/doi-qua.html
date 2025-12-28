@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thực Phẩm Chức Năng - KDoanh Pharma</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* CSS riêng cho trang sản phẩm */
+        .breadcrumb { background: white; padding: 10px 0; border-bottom: 1px solid #eee; font-size: 13px; color: #666; margin-bottom: 20px; }
+        .breadcrumb a:hover { color: var(--primary); text-decoration: underline; }
+        
+        /* Sidebar Filters */
+        .filter-group { margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+        .filter-group:last-child { border-bottom: none; }
+        .filter-title { font-weight: 700; margin-bottom: 10px; font-size: 14px; text-transform: uppercase; color: var(--text-main); display: flex; justify-content: space-between; cursor: pointer; }
+        .filter-list { max-height: 200px; overflow-y: auto; }
+        .filter-item { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13px; color: #555; cursor: pointer; }
+        .filter-item:hover { color: var(--primary); }
+        .filter-item input { width: 16px; height: 16px; accent-color: var(--primary); }
+
+        /* Sort Bar */
+        .sort-bar { background: white; padding: 10px 15px; border-radius: var(--radius); margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--border); }
+        .sort-select { padding: 5px 10px; border: 1px solid #ddd; border-radius: 4px; outline: none; font-size: 13px; }
+
+        /* Pagination */
+        .pagination { display: flex; justify-content: center; gap: 8px; margin-top: 40px; }
+        .page-link { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border: 1px solid #ddd; background: white; border-radius: 4px; font-weight: 600; font-size: 13px; color: #555; }
+        .page-link:hover { background: #f8f9fa; border-color: #ccc; }
+        .page-link.active { background: var(--primary); color: white; border-color: var(--primary); }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="container d-flex justify-between">
+            <span><i class="fas fa-phone-alt"></i> Hotline: 1800 6821 (Miễn phí)</span>
+            <div>
+                <a href="#" class="item">Tải ứng dụng</a>
+                <span style="margin: 0 10px;">|</span>
+                <a href="#" class="item">Hệ thống 196 nhà thuốc</a>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <div class="container">
+            <div class="main-header d-flex justify-between">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-plus-circle"></i>
+                    <div>KDoanh Pharma<br><span style="font-size: 12px; font-weight: 500; color: #666;">Trao Sức Khỏe - Nhận Niềm Tin</span></div>
+                </a>
+
+                <div class="search-wrapper">
+                    <input type="text" placeholder="Tìm sản phẩm...">
+                    <button class="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+
+                <div class="header-actions d-flex">
+                    <a href = "./dang-nhap.html">
+                        <div class="item">
+                            <i class="far fa-user"></i>
+                            <div>Đăng nhập</div>
+                        </div>
+                    </a>
+                    <a href="gio-hang.html" class="item">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge">3</span>
+                        <div>Giỏ hàng</div>
+                    </a>
+                </div>
+            </div>
+
+            <nav class="nav-bar">
+                <ul class="nav-list">
+                    <li><a href="index.html">Trang Chủ</a></li>
+                    <li><a href="san-pham.html" class="text-primary">Thực Phẩm Chức Năng</a></li>
+                    <li><a href="doi-qua.html">Đổi Quà</a></li>
+                    <li><a href="san-pham.html">Chăm Sóc Cá Nhân</a></li>
+                    <li><a href="san-pham.html">Thiết Bị Y Tế</a></li>
+                    <li><a href="lien-he.html">Liên Hệ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="index.html"><i class="fas fa-home"></i> Trang chủ</a> 
+            <span style="margin: 0 5px;">/</span> 
+            <a href="#">Thực phẩm chức năng</a>
+            <span style="margin: 0 5px;">/</span>
+            <span style="color: #333; font-weight: 600;">Vitamin & Khoáng chất</span>
+        </div>
+    </div>
+
+    <div class="container" style="display: grid; grid-template-columns: 240px 1fr; gap: 30px; margin-bottom: 50px;">
+        
+        <aside>
+            <div class="bg-white rounded shadow" style="padding: 20px;">
+                <div class="filter-group">
+                    <div class="filter-title">DANH MỤC CON <i class="fas fa-chevron-up"></i></div>
+                    <div class="filter-list">
+                        <label class="filter-item"><input type="radio" name="cat" checked> Tất cả</label>
+                        <label class="filter-item"><input type="radio" name="cat"> Vitamin tổng hợp</label>
+                        <label class="filter-item"><input type="radio" name="cat"> Khoáng chất</label>
+                        <label class="filter-item"><input type="radio" name="cat"> Hỗ trợ làm đẹp</label>
+                        <label class="filter-item"><input type="radio" name="cat"> Sức khỏe tim mạch</label>
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <div class="filter-title">KHOẢNG GIÁ <i class="fas fa-chevron-up"></i></div>
+                    <div class="filter-list">
+                        <label class="filter-item"><input type="checkbox" name="cat" checked> Dưới 100 điểm</label>
+                        <label class="filter-item"><input type="checkbox" name="cat"> 100 điểm - 300 điểm</label>
+                        <label class="filter-item"><input type="checkbox" name="cat"> 300 điểm - 500 điểm</label>
+                        <label class="filter-item"><input type="checkbox" name="cat"> Trên 500 điểm</label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-title">THƯƠNG HIỆU <i class="fas fa-chevron-up"></i></div>
+                    <div class="filter-list">
+                        <label class="filter-item"><input type="checkbox"> Blackmores (Úc)</label>
+                        <label class="filter-item"><input type="checkbox"> DHC (Nhật Bản)</label>
+                        <label class="filter-item"><input type="checkbox"> Kirkland (Mỹ)</label>
+                        <label class="filter-item"><input type="checkbox"> Nature Made</label>
+                        <label class="filter-item"><input type="checkbox"> Rohto</label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-title">QUỐC GIA <i class="fas fa-chevron-up"></i></div>
+                    <div class="filter-list">
+                        <label class="filter-item"><input type="checkbox"> Việt Nam</label>
+                        <label class="filter-item"><input type="checkbox"> Mỹ</label>
+                        <label class="filter-item"><input type="checkbox"> Nhật Bản</label>
+                        <label class="filter-item"><input type="checkbox"> Úc</label>
+                        <label class="filter-item"><input type="checkbox"> Pháp</label>
+                    </div>
+                </div>
+                
+                <button style="width: 100%; padding: 10px; background: var(--primary); color: white; border: none; border-radius: 4px; font-weight: 600; cursor: pointer;">ÁP DỤNG BỘ LỌC</button>
+            </div>
+            
+            <div style="margin-top: 20px; border-radius: 8px; overflow: hidden;">
+                <img src="https://production-cdn.pharmacity.io/digital/1590x0/plain/e-com/images/banners/20251211070856-0-banDT.png?versionId=9vgMwBMeZGgJ7itbKipjFE25HmsrUmY8" style="width: 100%;" onerror="this.src='https://via.placeholder.com/240x400?text=ADS+BANNER'">
+            </div>
+        </aside>
+
+        <main>
+            <div style="height: 200px; border-radius: 8px; overflow: hidden; margin-bottom: 20px; background: #e3f2fd; position: relative;">
+                <img src="https://prod-cdn.pharmacity.io/e-com/images/flashsale/20251210083700-0-Home_Flashsale_web.png?versionId=Ca4NfXjecG1AxLTcEsA27tP8g.m_toiq" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+
+            <div class="sort-bar">
+                <div style="font-weight: 700; font-size: 16px;">Vitamin & Khoáng Chất <span style="font-weight: 400; color: #888; font-size: 14px;">(128 sản phẩm)</span></div>
+                <div class="d-flex gap-10">
+                    <span style="font-size: 13px;">Sắp xếp theo:</span>
+                    <select class="sort-select">
+                        <option>Bán chạy nhất</option>
+                        <option>Giá thấp đến cao</option>
+                        <option>Giá cao đến thấp</option>
+                        <option>Hàng mới về</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="product-grid">
+                
+                <div class="product-card">
+                    <span class="badge-sale">-25%</span>
+                    <div class="p-img"><img src="https://production-cdn.pharmacity.io/digital/640x640/plain/e-com/images/ecommerce/20241107084419-0-P09747.png?versionId=ac43nT9Txx1zsFYPWwKy.4GHVpJwSeq6" alt="SP"></div>
+                    <div class="p-body">
+                        <div class="p-brand">GSK</div>
+                        <a href="chi-tiet.html" class="p-name">Viên uống giảm đau hạ sốt Panadol Extra (Hộp 180 viên)</a>
+                        <div class="p-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span class="p-sold">Đã bán 5.2k</span>
+                        </div>
+                        <div class="p-price-row">
+                            <span class="p-price">75 điểm</span>
+                            <span class="p-old-price">100 điểm</span>
+                        </div>
+                        <a href = "#"><button class="btn-add-cart">ĐỔI QUÀ</button></a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="p-img"><img src="https://production-cdn.pharmacity.io/digital/640x640/plain/e-com/images/ecommerce/20250415090324-0-P25904.jpg?versionId=bc3YDwptN.45LJfHbJWgRM9vnSLNY_pT" alt="SP"></div>
+                    <div class="p-body">
+                        <div class="p-brand">BAYER</div>
+                        <a href="chi-tiet.html" class="p-name">Viên sủi bổ sung Vitamin Berocca Performance Mango</a>
+                        <div class="p-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            <span class="p-sold">Đã bán 12k</span>
+                        </div>
+                        <div class="p-price-row">
+                            <span class="p-price">43 điểm</span>
+                        </div>
+                        <a href = "#"><button class="btn-add-cart">ĐỔI QUÀ</button></a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <span class="badge-sale">MỚI</span>
+                    <div class="p-img"><img src="https://data-service.pharmacity.io/pmc-upload-media/production/pmc-ecm-core/products/P21695_1.jpg" alt="SP"></div>
+                    <div class="p-body">
+                        <div class="p-brand">ROHTO</div>
+                        <a href="chi-tiet.html" class="p-name">Dung dịch nhỏ mắt V.Rohto Vitamin (13ml)</a>
+                        <div class="p-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                            <span class="p-sold">Đã bán 800</span>
+                        </div>
+                        <div class="p-price-row">
+                            <span class="p-price">24 điểm</span>
+                        </div>
+                        <a href = "#"><button class="btn-add-cart">ĐỔI QUÀ</button></a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <span class="badge-sale">-10%</span>
+                    <div class="p-img"><img src="https://production-cdn.pharmacity.io/digital/640x640/plain/e-com/images/ecommerce/20250415090919-0-P10110.jpg?versionId=oI4p8.2VUnpZp8aYT5pHBjQYF0hOkyfm" alt="SP"></div>
+                    <div class="p-body">
+                        <div class="p-brand">RECKITT</div>
+                        <a href="chi-tiet.html" class="p-name">Hỗn dịch uống Gaviscon Dual Action (Gói 10ml)</a>
+                        <div class="p-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span class="p-sold">Đã bán 3k</span>
+                        </div>
+                        <div class="p-price-row">
+                            <span class="p-price">1.5 điểm</span>
+                            <span class="p-old-price">2 điểm</span>
+                        </div>
+                        <a href = "#"><button class="btn-add-cart">ĐỔI QUÀ</button></a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="p-img"><img src="https://production-cdn.pharmacity.io/digital/640x640/plain/e-com/images/ecommerce/20250618065343-0-P28948.png?versionId=CGpanDN8RzZvp9SdXKLh5zm5GUW9AIdB" alt="SP"></div>
+                    <div class="p-body">
+                        <div class="p-brand">HISAMITSU</div>
+                        <a href="chi-tiet.html" class="p-name">Cao dán giảm đau Salonpas (Hộp 20 miếng)</a>
+                        <div class="p-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span class="p-sold">Đã bán 50k+</span>
+                        </div>
+                        <div class="p-price-row">
+                            <span class="p-price">7 điểm</span>
+                        </div>
+                        <a href = "#"><button class="btn-add-cart">ĐỔI QUÀ</button></a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <span class="badge-sale">-5%</span>
+                    <div class="p-img"><img src="https://production-cdn.pharmacity.io/digital/640x640/plain/e-com/images/product/20250731094323-0-P00389.jpg?versionId=N2LZ_rBdLAymOuVSggMKXCIMfLpa58dk" alt="SP"></div>
+                    <div class="p-body">
+                        <div class="p-brand">MEGA</div>
+                        <a href="chi-tiet.html" class="p-name">Viên uống trị ho Eugica Fort (Hộp 100 viên)</a>
+                        <div class="p-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span class="p-sold">Đã bán 2.1k</span>
+                        </div>
+                        <div class="p-price-row">
+                            <span class="p-price">39.9 điểm</span>
+                            <span class="p-old-price">42 điểm</span>
+                        </div>
+                        <a href = "#"><button class="btn-add-cart">ĐỔI QUÀ</button></a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <span class="badge-sale">-15%</span>
+                    <div class="p-img"><img src="https://data-service.pharmacity.io/pmc-upload-media/production/pmc-ecm-core/products/P21695_1.jpg" alt="SP"></div>
+                    <div class="p-body">
+                        <div class="p-brand">ROHTO</div>
+                        <a href="chi-tiet.html" class="p-name">Dung dịch nhỏ mắt V.Rohto Cool (12ml)</a>
+                        <div class="p-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span class="p-sold">Đã bán 4.2k</span>
+                        </div>
+                        <div class="p-price-row">
+                            <span class="p-price">37.4 điểm</span>
+                            <span class="p-old-price">44 điểm</span>
+                        </div>
+                        <a href = "#"><button class="btn-add-cart">ĐỔI QUÀ</button></a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="p-img"><img src="https://production-cdn.pharmacity.io/digital/640x640/plain/e-com/images/ecommerce/20250415090612-0-P00031.jpg?versionId=F9x_LCuSakYfurSzj.BXa0lGaJuiNZ8B" alt="SP"></div>
+                    <div class="p-body">
+                        <div class="p-brand">RECKITT</div>
+                        <a href="chi-tiet.html" class="p-name">Viên ngậm đau họng Strepsils Cool (Vỉ 24 viên)</a>
+                        <div class="p-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            <span class="p-sold">Đã bán 6k</span>
+                        </div>
+                        <div class="p-price-row">
+                            <span class="p-price">29 điểm</span>
+                        </div>
+                        <a href = "#"><button class="btn-add-cart">ĐỔI QUÀ</button></a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="pagination">
+                <a href="#" class="page-link"><i class="fas fa-chevron-left"></i></a>
+                <a href="#" class="page-link active">1</a>
+                <a href="#" class="page-link">2</a>
+                <a href="#" class="page-link">3</a>
+                <a href="#" class="page-link">...</a>
+                <a href="#" class="page-link">10</a>
+                <a href="#" class="page-link"><i class="fas fa-chevron-right"></i></a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4 class="ft-title">VỀ KDoanh PHARMA</h4>
+                    <ul class="ft-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Đường Sức Khỏe, Q1, TP.HCM</li>
+                        <li><i class="fas fa-phone-alt"></i> 1600 1906</li>
+                        <li><i class="fas fa-envelope"></i> hotro@kdoanhpharma.com</li>
+                        <li><i class="fas fa-certificate"></i> ĐKKD số: 0310367989 do Sở KHĐT TP.HCM cấp</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="ft-title">DANH MỤC</h4>
+                    <ul class="ft-links">
+                        <li><a href="#">Thuốc không kê đơn</a></li>
+                        <li><a href="#">Thực phẩm chức năng</a></li>
+                        <li><a href="#">Dược mỹ phẩm</a></li>
+                        <li><a href="#">Chăm sóc cá nhân</a></li>
+                        <li><a href="#">Thiết bị y tế</a></li>
+                        <li><a href="#">Góc sức khỏe</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="ft-title">HỖ TRỢ KHÁCH HÀNG</h4>
+                    <ul class="ft-links">
+                        <li><a href="#">Điều khoản sử dụng</a></li>
+                        <li><a href="#">Chính sách bảo mật</a></li>
+                        <li><a href="#">Chính sách giao hàng</a></li>
+                        <li><a href="#">Chính sách đổi trả</a></li>
+                        <li><a href="#">Phương thức thanh toán</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="ft-title">TẢI ỨNG DỤNG</h4>
+                    <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                        <img src="https://frontend.tikicdn.com/_desktop-next/static/img/icons/appstore.png" style="width: 120px;">
+                        <img src="https://frontend.tikicdn.com/_desktop-next/static/img/icons/playstore.png" style="width: 120px;">
+                    </div>
+                    <h4 class="ft-title">KẾT NỐI VỚI CHÚNG TÔI</h4>
+                    <div style="font-size: 24px; color: var(--primary); display: flex; gap: 15px;">
+                        <i class="fab fa-facebook"></i>
+                        <i class="fab fa-youtube"></i>
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Công ty Cổ Phần Dược Phẩm KDoanh Pharma - Bản quyền thuộc về Nguyễn Khả Doanh.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

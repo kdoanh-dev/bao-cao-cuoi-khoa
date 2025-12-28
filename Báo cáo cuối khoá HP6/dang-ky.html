@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Ký - KDoanh Pharma</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Dùng lại CSS từ trang đăng nhập, chỉ cần copy phần style từ file trên xuống hoặc để chung 1 file style.css */
+        /* Copy đoạn CSS trong thẻ <style> của file dang-nhap.html vào đây nếu muốn chạy độc lập, 
+           hoặc nếu đã merge vào style.css thì không cần. 
+           Để tiện nhất, tôi sẽ paste lại đoạn CSS quan trọng để bạn copy paste chạy luôn được */
+        
+        body { background: #f0f2f5; height: 100vh; display: flex; flex-direction: column; }
+        .auth-container { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 15px; }
+        .auth-box { background: white; width: 100%; max-width: 900px; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; }
+        .auth-banner { background: linear-gradient(135deg, #00c6ff 0%, var(--primary) 100%); padding: 40px; color: white; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        .auth-banner img { width: 80%; margin-bottom: 30px; border-radius: 15px; }
+        .benefit-list { text-align: left; margin-top: 30px; font-size: 14px; }
+        .benefit-list li { margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .benefit-list i { background: rgba(255,255,255,0.2); padding: 5px; border-radius: 50%; }
+        .auth-form { padding: 50px; display: flex; flex-direction: column; justify-content: center; }
+        .auth-title { font-size: 24px; font-weight: 800; color: var(--text-main); margin-bottom: 10px; }
+        .auth-subtitle { color: #666; font-size: 14px; margin-bottom: 20px; }
+        .input-group { margin-bottom: 8px; position: relative; }
+        .input-group label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 13px; color: #333; }
+        .input-group input { width: 100%; padding: 10px 15px; padding-left: 40px; border: 1px solid #ddd; border-radius: 6px; outline: none; transition: 0.3s; }
+        .input-group input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(0,114,188,0.1); }
+        .input-icon { position: absolute; left: 15px; top: 35px; color: #999; font-size: 14px; }
+        .auth-btn { width: 100%; padding: 12px; background: var(--accent); color: white; border: none; border-radius: 6px; font-weight: 700; font-size: 16px; cursor: pointer; transition: 0.2s; margin-top: 10px; }
+        .auth-btn:hover { background: #d35400; }
+        .auth-footer { text-align: center; margin-top: 20px; font-size: 14px; color: #666; }
+        .auth-footer a { color: var(--primary); font-weight: 700; }
+        @media (max-width: 768px) { .auth-box { grid-template-columns: 1fr; max-width: 400px; } .auth-banner { display: none; } .auth-form { padding: 30px; } }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container d-flex justify-between">
+            <span><i class="fas fa-phone-alt"></i> Hotline: 1600 1906 (Miễn phí)</span>
+            <div>
+                <a href="#" class="item">Tải ứng dụng</a>
+                <span style="margin: 0 10px;">|</span>
+                <a href="#" class="item">Tra cứu đơn hàng</a>
+                <span style="margin: 0 10px;">|</span>
+                <a href="#" class="item">Hệ thống 196 nhà thuốc</a>
+            </div>
+        </div>
+    </div>
+
+    <header style="background: white; border-bottom: 1px solid #eee; padding: 15px 0;">
+        <div class="container d-flex justify-between">
+            <a href="index.html" class="logo"><span><i class="fas fa-plus-circle"></i></span> KDoanh PHARMA</a>
+            <a href="lien-he.html" style="font-size: 13px; color: var(--primary); font-weight: 600;">Trung tâm trợ giúp</a>
+        </div>
+    </header>
+
+    <div class="auth-container">
+        <div class="auth-box">
+            <div class="auth-banner">
+                <img src="./img/banner.png" alt="Banner">
+                <h2>Tạo tài khoản KDoanh Pharma</h2>
+                <ul class="benefit-list">
+                    <li><i class="fas fa-gift"></i> Nhận ngay Voucher 50K cho đơn đầu tiên</li>
+                    <li><i class="fas fa-bell"></i> Thông báo khuyến mãi độc quyền</li>
+                    <li><i class="fas fa-birthday-cake"></i> Quà tặng sinh nhật thành viên</li>
+                </ul>
+            </div>
+
+            <div class="auth-form">
+                <div class="auth-title">Đăng ký thành viên</div>
+                <div class="auth-subtitle">Nhập thông tin để tạo tài khoản mới</div>
+
+                <form>
+                    <div class="input-group">
+                        <label>Họ và tên</label>
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" placeholder="Ví dụ: Nguyễn Khả Doanh">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Số điện thoại</label>
+                        <i class="fas fa-phone input-icon"></i>
+                        <input type="text" placeholder="Nhập số điện thoại của bạn">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Mật khẩu</label>
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" placeholder="Tối thiểu 6 ký tự">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Nhập lại mật khẩu</label>
+                        <i class="fas fa-check-circle input-icon"></i>
+                        <input type="password" placeholder="Xác nhận mật khẩu">
+                    </div>
+
+                    <div style="margin-bottom: 20px; font-size: 13px; color: #666; line-height: 1.4;">
+                        <label style="display: flex; gap: 8px; cursor: pointer; align-items: start;">
+                            <input type="checkbox" style="margin-top: 3px;"> 
+                            <span>Tôi đồng ý với <a href="#" style="color: var(--primary);">Điều khoản sử dụng</a> và <a href="#" style="color: var(--primary);">Chính sách bảo mật</a> của KDoanh Pharma.</span>
+                        </label>
+                    </div>
+
+                    <button type="button" class="auth-btn" onclick="alert('Đăng ký thành công! Chào mừng bạn đến với KDoanh Pharma.'); window.location.href='index.html'">ĐĂNG KÝ</button>
+                </form>
+
+                <div class="auth-footer">
+                    Bạn đã có tài khoản? <a href="dang-nhap.html">Đăng nhập</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer style="background: white; padding: 20px; text-align: center; border-top: 1px solid #eee; font-size: 12px; color: #999;">
+        © 2025 KDoanh Pharma - Hệ thống nhà thuốc uy tín.
+    </footer>
+
+</body>
+</html>
